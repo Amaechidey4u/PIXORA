@@ -10,7 +10,6 @@ const galleryCount = document.getElementById("gallery-count");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const loadMoreButton = document.getElementById("load-more");
 
-// LIGHTBOX ELEMENTS
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxDescription = document.getElementById("lightbox-description");
@@ -33,8 +32,6 @@ async function fetchPhotos(query, page = 1) {
 
   isLoading = true;
 
-  // Only show skeletons for a new search.
-  // Preserve existing photos when loading another page.
   if (page === 1) {
     showSkeletons();
     galleryStatus.textContent = "Discovering beautiful photographs...";
@@ -53,7 +50,6 @@ async function fetchPhotos(query, page = 1) {
 
     const response = await fetch(`${API_URL}?${params}`);
 
-    // Handle different API errors
     if (response.status === 401 || response.status === 403) {
       throw new Error(
         "API authorization failed. Check your Unsplash Access Key.",
@@ -78,7 +74,6 @@ async function fetchPhotos(query, page = 1) {
       throw new Error("Unexpected response from Unsplash.");
     }
 
-    // Clear the skeletons or previous search results
     if (page === 1) {
       galleryContainer.innerHTML = "";
     }
@@ -106,7 +101,6 @@ async function fetchPhotos(query, page = 1) {
       galleryStatus.textContent = error.message;
     }
 
-    // Hide Load More if the first search failed
     if (page === 1) {
       loadMoreButton.hidden = true;
     }
@@ -180,7 +174,6 @@ function renderPhotos(photos) {
     photoCard.appendChild(overlay);
 
     photoCard.addEventListener("click", function (event) {
-      // Don't open the lightbox when the photographer link is clicked
       if (event.target.closest(".image-overlay a")) {
         return;
       }
@@ -224,7 +217,6 @@ async function downloadPhoto() {
   lightboxDownload.textContent = "Preparing download...";
 
   try {
-    // 1. Prepare Unsplash's download tracking URL
     const trackingURL = new URL(
       `https://api.unsplash.com/photos/${selectedPhoto.id}/download`,
     );
@@ -237,7 +229,6 @@ async function downloadPhoto() {
       throw new Error("Download tracking failed.");
     }
 
-    // 3. Fetch the full-resolution photograph
     const imageResponse = await fetch(selectedPhoto.urls.full);
 
     if (!imageResponse.ok) {
@@ -246,7 +237,6 @@ async function downloadPhoto() {
 
     const imageBlob = await imageResponse.blob();
 
-    // 4. Create a temporary download link
     const imageURL = URL.createObjectURL(imageBlob);
 
     const downloadLink = document.createElement("a");
@@ -270,19 +260,16 @@ async function downloadPhoto() {
   }
 }
 
-// CLOSE LIGHTBOX
 lightboxClose.addEventListener("click", function () {
   lightbox.classList.remove("active");
 });
 
-// CLOSE WHEN CLICKING OUTSIDE THE CONTENT
 lightbox.addEventListener("click", function (event) {
   if (event.target === lightbox) {
     lightbox.classList.remove("active");
   }
 });
 
-// CLOSE WITH ESCAPE KEY
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     lightbox.classList.remove("active");
@@ -298,10 +285,6 @@ searchForm.addEventListener("submit", function (event) {
 
   fetchPhotos(searchTerm, 1);
 });
-
-// ==============================
-// 6. CATEGORY FUNCTIONALITY
-// ==============================
 
 categoryButtons.forEach((button) => {
   button.addEventListener("click", function () {
@@ -323,17 +306,9 @@ categoryButtons.forEach((button) => {
   });
 });
 
-// ==============================
-// 7. LOAD MORE PHOTOS
-// ==============================
-
 loadMoreButton.addEventListener("click", function () {
   fetchPhotos(currentQuery, currentPage + 1);
 });
-
-// ==============================
-// 8. INITIAL PAGE LOAD
-// ==============================
 
 fetchPhotos("editorial photography");
 
