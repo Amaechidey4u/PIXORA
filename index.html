@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PIXORA — Discover beautiful photography from creators around the world."
+    />
+
+    <title>PIXORA — Discover Photography</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <nav class="navbar">
+        <a href="#" class="logo"
+          ><img src="/assets/PIXORA Golden Mountain Camera Logo.png" alt=""
+        /></a>
+
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Discover</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#gallery">Explore</a></li>
+        </ul>
+
+        <a href="#gallery" class="nav-cta">Explore Photos <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">THE WORLD THROUGH YOUR LENS</p>
+
+          <h1>
+            Discover images<br />
+            that <span>inspire.</span>
+          </h1>
+
+          <p class="hero-description">
+            Explore a world of beautiful photography. Find inspiration, discover
+            creative minds, and see the extraordinary in everyday moments.
+          </p>
+
+          <form class="search-form" id="search-form">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search for inspiration..."
+              autocomplete="off"
+              required
+            />
+
+            <button type="submit">Search ↗</button>
+          </form>
+
+          <p class="search-hint">
+            <span> Try:</span> Nature, Architecture, Travel, Minimalism
+          </p>
+        </div>
+
+        <div class="hero-decoration">
+          <span>01 — 2026</span>
+          <span>CREATIVITY WITHOUT LIMITS</span>
+        </div>
+      </section>
+
+      <section class="categories" id="categories">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR INSPIRATION</p>
+            <h2>Explore categories</h2>
+          </div>
+        </div>
+
+        <div class="category-list">
+          <button class="category-btn active" data-category="All">All</button>
+          <button class="category-btn" data-category="Nature">Nature</button>
+          <button class="category-btn" data-category="Architecture">
+            Architecture
+          </button>
+          <button class="category-btn" data-category="Travel">Travel</button>
+          <button class="category-btn" data-category="Technology">
+            Technology
+          </button>
+          <button class="category-btn" data-category="Fashion">Fashion</button>
+          <button class="category-btn" data-category="Food">Food</button>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery">
+        <div class="gallery-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>Discover beautiful moments<span>.</span></h2>
+          </div>
+
+          <p class="gallery-count" id="gallery-count">Explore the collection</p>
+        </div>
+
+        <div class="gallery" id="gallery-container"></div>
+
+        <p class="gallery-status" id="gallery-status" aria-live="polite">
+          Your next inspiration is waiting.
+        </p>
+
+        <button class="load-more-btn" id="load-more">Load more images ↓</button>
+      </section>
+    </main>
+
+    
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+
+      <div class="lightbox-content">
+        <img src="" alt="" id="lightbox-image" />
+
+        <div class="lightbox-details">
+          <h2 id="lightbox-description"></h2>
+
+          <p id="lightbox-photographer"></p>
+
+          <button id="lightbox-download">Download Photograph</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="#" class="logo">PIXORA<span>.</span></a>
+
+      <p>Discover. Explore. Capture inspiration.</p>
+
+      <p class="copyright">© 2026 PIXORA. Photography powered by Unsplash.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

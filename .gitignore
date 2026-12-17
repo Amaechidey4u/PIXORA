@@ -1,0 +1,16 @@
+
+# Environment variables and secrets
+.env
+.env.*
+config.js
+
+# Dependencies
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+
+.DS_Store
+Thumbs.db
+.vscode/
